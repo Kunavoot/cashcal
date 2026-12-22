@@ -91,6 +91,29 @@
   padding: 8px 16px;
 }
 
+.fly-layer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.fly-piece {
+  position: fixed;
+  min-width: 64px;
+  padding: 8px;
+  border: 2px solid #333;
+  background: #fff7cc;
+  animation: fly 0.35s ease forwards;
+}
+
+@keyframes fly {
+  to {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0.2;
+  }
+}
+
 @media (max-width: 720px) {
   .board {
     grid-template-columns: 1fr;

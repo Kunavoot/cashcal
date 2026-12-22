@@ -11,7 +11,7 @@ type CashTrayProps = {
 
 export function CashTray({ disabled, onPick }: CashTrayProps) {
   return (
-    <section className="tray">
+    <section className="tray" data-tray="cash">
       <h2>คลังเงิน</h2>
       <div className="tray__grid">
         {DENOMINATIONS_SATANG.map((denomSatang) => (

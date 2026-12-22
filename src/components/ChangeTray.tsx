@@ -15,7 +15,7 @@ type ChangeTrayProps = {
 export function ChangeTray({ picked, disabled, onReturn }: ChangeTrayProps) {
   const visible = DENOMINATIONS_SATANG.filter((denom) => picked[denom] > 0)
   return (
-    <section className="tray">
+    <section className="tray" data-tray="change">
       <h2>ถาดทอน</h2>
       <div className="tray__grid">
         {visible.map((denomSatang) => (
