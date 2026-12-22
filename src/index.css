@@ -1,0 +1,18 @@
+:root {
+  font-family: "Tahoma", "Segoe UI", sans-serif;
+  color: #1b1b1b;
+  background: #f4efe6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}

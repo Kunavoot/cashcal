@@ -1,0 +1,85 @@
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.target-amount__row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.target-amount input {
+  font-size: 2rem;
+  width: 10rem;
+  padding: 8px 12px;
+}
+
+.dice {
+  width: 56px;
+  height: 56px;
+  font-size: 1.6rem;
+}
+
+.dice--spinning {
+  animation: spin 0.4s linear;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.tray {
+  background: #fff;
+  border: 2px solid #2f3b2f;
+  border-radius: 16px;
+  padding: 16px;
+  min-height: 280px;
+}
+
+.tray__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.money-piece {
+  min-width: 88px;
+  min-height: 56px;
+  border: 2px solid #333;
+  border-radius: 10px;
+  background: #f7f1d8;
+}
+
+.money-piece--coin {
+  border-radius: 999px;
+  background: #ececec;
+}
+
+.money-piece--satang {
+  border-radius: 999px;
+  background: #f3d7b0;
+}
+
+.money-piece:disabled {
+  opacity: 0.5;
+}
+
+.target-amount__error {
+  color: #9b1c1c;
+}
+
+@media (max-width: 720px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
