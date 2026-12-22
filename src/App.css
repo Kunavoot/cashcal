@@ -78,6 +78,19 @@
   color: #9b1c1c;
 }
 
+.action-bar,
+.result-panel__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.action-bar button,
+.result-panel button {
+  min-height: 44px;
+  padding: 8px 16px;
+}
+
 @media (max-width: 720px) {
   .board {
     grid-template-columns: 1fr;

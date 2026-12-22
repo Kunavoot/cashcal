@@ -1,11 +1,15 @@
 import { useReducer, useState } from 'react'
+import { ActionBar } from './components/ActionBar'
 import { CashTray } from './components/CashTray'
 import { ChangeTray } from './components/ChangeTray'
+import { ResultPanel } from './components/ResultPanel'
 import { TargetAmount } from './components/TargetAmount'
 import { rollTarget } from './domain/dice'
 import { formatSatang } from './domain/money'
 import { pickedTotal } from './domain/picked'
 import {
+  canClear,
+  canConfirm,
   canPick,
   gameReducer,
   initialGameState,
@@ -53,6 +57,18 @@ export default function App() {
         {' · '}
         ทอนแล้ว {formatSatang(pickedTotal(state.picked))}
       </p>
+      <ActionBar
+        clearDisabled={!canClear(state)}
+        confirmDisabled={!canConfirm(state)}
+        onClear={() => dispatch({ type: 'clear' })}
+        onConfirm={() => dispatch({ type: 'confirm' })}
+      />
+      <ResultPanel
+        status={state.roundStatus}
+        feedback={state.feedback}
+        onNext={handleRoll}
+        onPause={() => dispatch({ type: 'pause' })}
+      />
     </main>
   )
 }
