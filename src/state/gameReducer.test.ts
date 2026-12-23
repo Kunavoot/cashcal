@@ -167,4 +167,28 @@ describe('gameReducer', () => {
     expect(state.targetInput).toBe('37.50')
     expect(state.roundStatus).toBe('success')
   })
+
+  it('adds one point per correct round and keeps the score across rounds', () => {
+    const wrong = reduce([
+      { type: 'setTargetInput', value: '20' },
+      { type: 'confirm' },
+    ])
+    expect(wrong.score).toBe(0)
+
+    const scored = reduce(
+      [
+        { type: 'addPiece', denomSatang: 2000 },
+        { type: 'confirm' },
+        { type: 'confirm' },
+      ],
+      wrong,
+    )
+    expect(scored.score).toBe(1)
+
+    const next = reduce([{ type: 'rollDice', satang: 100, display: '1.00' }], scored)
+    expect(next.score).toBe(1)
+
+    const clearedTarget = reduce([{ type: 'setTargetInput', value: '' }], next)
+    expect(clearedTarget.score).toBe(1)
+  })
 })

@@ -1,17 +1,13 @@
-import { useReducer, useRef, useState } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import { ActionBar } from './components/ActionBar'
 import { CashTray } from './components/CashTray'
 import { ChangeTray } from './components/ChangeTray'
 import { FlyAnimation, type Flight } from './components/FlyAnimation'
 import { ResultPanel } from './components/ResultPanel'
 import { TargetAmount } from './components/TargetAmount'
+import { ThemeToggle } from './components/ThemeToggle'
 import { rollTarget } from './domain/dice'
-import {
-  formatDenomination,
-  formatSatang,
-  type DenominationSatang,
-} from './domain/money'
-import { pickedTotal } from './domain/picked'
+import { type DenominationSatang } from './domain/money'
 import {
   canClear,
   canConfirm,
@@ -19,10 +15,13 @@ import {
   gameReducer,
   initialGameState,
 } from './state/gameReducer'
+import { loadScore, saveScore } from './state/scoreStorage'
 import './App.css'
 
-function trayCenter(tray: 'cash' | 'change') {
-  const node = document.querySelector(`[data-tray="${tray}"]`)
+function trayPoint(tray: 'cash' | 'change', denomSatang: DenominationSatang) {
+  const node =
+    document.querySelector(`[data-tray="${tray}"] [data-denom="${denomSatang}"]`) ??
+    document.querySelector(`[data-tray="${tray}"]`)
   const rect = node?.getBoundingClientRect()
   return {
     x: (rect?.left ?? 0) + (rect?.width ?? 0) / 2,
@@ -31,7 +30,14 @@ function trayCenter(tray: 'cash' | 'change') {
 }
 
 export default function App() {
-  const [state, dispatch] = useReducer(gameReducer, initialGameState)
+  const [state, dispatch] = useReducer(gameReducer, initialGameState, (initial) => ({
+    ...initial,
+    score: loadScore(),
+  }))
+
+  useEffect(() => {
+    saveScore(state.score)
+  }, [state.score])
   const [diceSpinning, setDiceSpinning] = useState(false)
   const [flights, setFlights] = useState<Flight[]>([])
   const flightId = useRef(0)
@@ -42,14 +48,14 @@ export default function App() {
     from: 'cash' | 'change',
     to: 'cash' | 'change',
   ) {
-    const origin = trayCenter(from)
-    const dest = trayCenter(to)
+    const origin = trayPoint(from, denomSatang)
+    const dest = trayPoint(to, denomSatang)
     flightId.current += 1
     setFlights((current) => [
       ...current,
       {
         id: flightId.current,
-        label: formatDenomination(denomSatang),
+        denomSatang,
         fromX: origin.x,
         fromY: origin.y,
         toX: dest.x,
@@ -68,7 +74,33 @@ export default function App() {
 
   return (
     <main className="app">
-      <h1>Cashcal</h1>
+      <header className="app__header">
+        <div className="brand">
+          <span className="brand__mark" aria-hidden="true">
+            ฿
+          </span>
+          <div className="brand__text">
+            <h1>Cashcal</h1>
+            <p className="brand__tagline">ฝึกทอนเงินให้คล่องมือ</p>
+          </div>
+        </div>
+        <div className="app__tools">
+          <div className="score">
+            <p className="score__value" aria-live="polite">
+              คะแนน <strong>{state.score}</strong>
+            </p>
+            <button
+              type="button"
+              className="score__reset"
+              disabled={state.score === 0}
+              onClick={() => dispatch({ type: 'resetScore' })}
+            >
+              รีเซ็ตคะแนน
+            </button>
+          </div>
+          <ThemeToggle />
+        </div>
+      </header>
       <TargetAmount
         value={state.targetInput}
         error={state.inputError}
@@ -97,11 +129,6 @@ export default function App() {
           }}
         />
       </div>
-      <p>
-        ยอดที่ต้องทอน {state.targetSatang === null ? '—' : formatSatang(state.targetSatang)}
-        {' · '}
-        ทอนแล้ว {formatSatang(pickedTotal(state.picked))}
-      </p>
       <ActionBar
         clearDisabled={!canClear(state)}
         confirmDisabled={!canConfirm(state)}
@@ -114,6 +141,7 @@ export default function App() {
       <ResultPanel
         status={state.roundStatus}
         feedback={state.feedback}
+        score={state.score}
         onNext={handleRoll}
         onPause={() => dispatch({ type: 'pause' })}
       />

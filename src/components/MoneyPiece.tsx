@@ -4,6 +4,10 @@ import {
   type DenominationSatang,
 } from '../domain/money'
 
+export function moneyFaceClass(denomSatang: DenominationSatang) {
+  return `money-face money-face--${denominationGroup(denomSatang)} money-face--${denomSatang}`
+}
+
 type MoneyPieceProps = {
   denomSatang: DenominationSatang
   count?: number
@@ -19,18 +23,18 @@ export function MoneyPiece({
   actionLabel,
   onClick,
 }: MoneyPieceProps) {
-  const group = denominationGroup(denomSatang)
   return (
     <button
       type="button"
-      className={`money-piece money-piece--${group}`}
+      className={`money-piece ${moneyFaceClass(denomSatang)}`}
+      data-denom={denomSatang}
       disabled={disabled}
       aria-label={actionLabel}
       onClick={onClick}
     >
-      <span className="money-piece__value">{formatDenomination(denomSatang)}</span>
+      <span className="money-face__value">{formatDenomination(denomSatang)}</span>
       {typeof count === 'number' ? (
-        <span className="money-piece__count">× {count}</span>
+        <span className="money-face__count">× {count}</span>
       ) : null}
     </button>
   )

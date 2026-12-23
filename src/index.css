@@ -1,7 +1,72 @@
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef1ee;
+  --bg-glow-a: rgb(170 205 186 / 0.45);
+  --bg-glow-b: rgb(214 205 226 / 0.4);
+  --surface: #fafbf9;
+  --surface-soft: #f1f4f1;
+  --surface-sunken: #e6ebe7;
+  --text: #2f3a35;
+  --text-muted: #6b7770;
+  --text-faint: #98a39c;
+  --line: rgb(60 80 70 / 0.1);
+  --line-strong: rgb(60 80 70 / 0.18);
+  --accent: #5f8d76;
+  --accent-hover: #527e68;
+  --accent-soft: #dfebe3;
+  --accent-ink: #f8fbf8;
+  --danger: #a35a55;
+  --danger-soft: #f6e7e4;
+  --danger-line: rgb(163 90 85 / 0.22);
+  --overlay: rgb(30 40 35 / 0.32);
+  --focus: rgb(95 141 118 / 0.35);
+  --shadow-sm: 0 1px 2px rgb(40 60 50 / 0.06), 0 2px 6px rgb(40 60 50 / 0.06);
+  --shadow-md: 0 2px 6px rgb(40 60 50 / 0.06), 0 10px 28px rgb(40 60 50 / 0.08);
+  --shadow-lg: 0 6px 16px rgb(30 45 38 / 0.1), 0 24px 56px rgb(30 45 38 / 0.14);
+  --money-shadow: 0 1px 2px rgb(30 40 35 / 0.14), 0 4px 10px rgb(30 40 35 / 0.12);
+  --money-shadow-lift: 0 3px 6px rgb(30 40 35 / 0.14), 0 10px 20px rgb(30 40 35 / 0.16);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1a1f1d;
+  --bg-glow-a: rgb(80 120 100 / 0.28);
+  --bg-glow-b: rgb(90 80 120 / 0.22);
+  --surface: #242b28;
+  --surface-soft: #2a322e;
+  --surface-sunken: #1e2421;
+  --text: #e3e8e3;
+  --text-muted: #a6b1aa;
+  --text-faint: #7f8b84;
+  --line: rgb(220 235 225 / 0.08);
+  --line-strong: rgb(220 235 225 / 0.16);
+  --accent: #8fbfa6;
+  --accent-hover: #a3ccb7;
+  --accent-soft: #2f3f37;
+  --accent-ink: #14201a;
+  --danger: #e2a39c;
+  --danger-soft: #3a2b2a;
+  --danger-line: rgb(226 163 156 / 0.25);
+  --overlay: rgb(8 12 10 / 0.55);
+  --focus: rgb(143 191 166 / 0.4);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.25), 0 2px 8px rgb(0 0 0 / 0.2);
+  --shadow-md: 0 2px 6px rgb(0 0 0 / 0.24), 0 12px 30px rgb(0 0 0 / 0.28);
+  --shadow-lg: 0 8px 20px rgb(0 0 0 / 0.35), 0 28px 60px rgb(0 0 0 / 0.4);
+  --money-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 5px 12px rgb(0 0 0 / 0.3);
+  --money-shadow-lift: 0 3px 8px rgb(0 0 0 / 0.35), 0 12px 24px rgb(0 0 0 / 0.38);
+}
+
 :root {
-  font-family: "Tahoma", "Segoe UI", sans-serif;
-  color: #1b1b1b;
-  background: #f4efe6;
+  font-family: 'Anuphan', 'Sukhumvit Set', 'Thonburi', 'Segoe UI', Tahoma, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 * {
@@ -10,9 +75,42 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(60rem 30rem at 10% -10%, var(--bg-glow-a), transparent 70%),
+    radial-gradient(50rem 28rem at 100% 0%, var(--bg-glow-b), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 button,
 input {
   font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
